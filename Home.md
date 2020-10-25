@@ -133,3 +133,97 @@ public static <S extends Enum<S>, E extends Enum<E>> void writeDifference(@Nonnu
     }
 }
 ```
+
+
+# 1.8 Full Particle Support Based on ParticleDisplay
+```java
+private static final boolean ONE_EIGHT;
+private static final MethodHandle PACKET;
+private static final Map<Effect, Object> ONE_EIGHT_ENUM_PARTICLE;
+
+static {
+    boolean oneEight;
+    try {
+        Class.forName("org.bukkit.Particle");
+        oneEight = false;
+    } catch (ClassNotFoundException ex) {
+        oneEight = true;
+    }
+    ONE_EIGHT = oneEight;
+}
+
+static {
+    if (ONE_EIGHT) {
+        ONE_EIGHT_ENUM_PARTICLE = new EnumMap<>(Effect.class);
+        Class<?> enumParticleClass = ReflectionUtils.getNMSClass("EnumParticle");
+        for (Field particle : enumParticleClass.getDeclaredFields()) {
+            if (particle.isEnumConstant()) {
+                try {
+                    Effect effect = Enums.getIfPresent(Effect.class, particle.getName()).orNull();
+                    if (effect != null) ONE_EIGHT_ENUM_PARTICLE.put(effect, particle.get(enumParticleClass));
+                } catch (IllegalAccessException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+
+        MethodHandle packet;
+        try {
+            // https://wiki.vg/Protocol#Particle_2
+            packet = MethodHandles.lookup().findConstructor(ReflectionUtils.getNMSClass("PacketPlayOutWorldParticles"),
+                    MethodType.methodType(enumParticleClass,
+                            // Long Distance: If true, particle distance increases from 256 to 65536
+                            boolean.class,
+                            // x, y, z
+                            float.class, float.class, float.class,
+                            // Offset x, y, z
+                            float.class, float.class, float.class,
+                            // Particle Data
+                            float.class,
+                            // Amount  // Data https://wiki.vg/Protocol#Particle
+                            int.class, int[].class));
+        } catch (NoSuchMethodException | IllegalAccessException e) {
+            e.printStackTrace();
+            packet = null;
+        }
+
+        PACKET = packet;
+    } else {
+        ONE_EIGHT_ENUM_PARTICLE = null;
+        PACKET = null;
+    }
+}
+
+private void sendOneEightParticle(@Nonnull Location loc) {
+    CompletableFuture.runAsync(() -> {
+        Object packet;
+        try {
+            packet = PACKET.invoke(ONE_EIGHT_ENUM_PARTICLE.get(effect), false, (float) loc.getX(), (float) loc.getY(), (float) loc.getZ(),
+                    (float) offsetx, (float) offsety, (float) offsetz, 0f, this.count, new int[this.data.hashCode()]);
+        } catch (Throwable throwable) {
+            throwable.printStackTrace();
+            return;
+        }
+
+        for (Player player : loc.getWorld().getPlayers()) {
+            // BlockPosition blockposition = player.getChunkCoordinates();
+            // if (blockposition.a(new Vec3D(d0, d1, d2), flag ? 512.0D : 32.0D))
+            // Flag is always false
+
+            // blockposition.a(new Vec3D(d0, d1, d2), 32.0D)
+            // where d0, d1, d2 is x, y, z
+            // a translates to this.distanceSquared(var0.getX(), var0.getY(), var0.getZ(), true) < var1 * var1
+            // with var1 as "flag ? 512.0D : 32.0D"
+            Location first = player.getLocation();
+            double distanceSquared =
+                    NumberConversions.square(first.getX() - loc.getX()) +
+                            NumberConversions.square(first.getY() - loc.getY()) +
+                            NumberConversions.square(first.getZ() - loc.getZ());
+            if (distanceSquared < 32 * 32) ReflectionUtils.sendPacket(player, packet);
+        }
+    }).exceptionally(ex -> {
+        ex.printStackTrace();
+        return null;
+    });
+}
+```
