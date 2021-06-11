@@ -65,14 +65,12 @@ public static void convertYAMLMaterial(File file) {
 Writing different between two enums:
 ```java
 /**
- * Writes the material and sound differences for updating purposes.
- *
- * @param path the path folder to save the files to.
- * @since 6.0.0
+ * Writes the material and sound differences to files in the server's root folder for updating purposes.
  */
-public static void versionDifference(Path path) {
-    Path materials = path.resolve("XMaterial.txt");
-    Path sounds = path.resolve("XSound.txt");
+public static void versionDifference() {
+    Path serverFolder = Bukkit.getWorldContainer().toPath();
+    Path materials = serverFolder.resolve("XMaterial.txt");
+    Path sounds = serverFolder.resolve("XSound.txt");
 
     writeDifference(materials, Material.class, XMaterial.class);
     writeDifference(sounds, Sound.class, XSound.class);
@@ -92,11 +90,12 @@ public static void versionDifference(Path path) {
  * @param path   the file path to write the difference to.
  * @param system the original enum.
  * @param custom the custom enum that is most likely a version behind the original enum.
- * @since 1.0.0
  */
-public static <S extends Enum<S>, E extends Enum<E>> void writeDifference(@Nonnull Path path, @Nonnull Class<S> system, @Nonnull Class<E> custom) {
+public static <S extends Enum<S>, E extends Enum<E>> void writeDifference(Path path, Class<S> system, Class<E> custom) {
     try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)) {
         writer.write("Added:");
+        writer.newLine();
+
         for (Enum<S> systemConst : system.getEnumConstants()) {
             boolean exists = true;
             for (Enum<E> customConst : custom.getEnumConstants()) {
@@ -112,7 +111,7 @@ public static <S extends Enum<S>, E extends Enum<E>> void writeDifference(@Nonnu
         }
 
         writer.newLine();
-        writer.write("----------------------------------------------- Removed:");
+        writer.write("----------------- Removed -----------------");
         writer.newLine();
 
         for (Enum<E> customConst : custom.getEnumConstants()) {
