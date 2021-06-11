@@ -62,7 +62,7 @@ public static void convertYAMLMaterial(File file) {
 }
 ```
 
-Writing different between two enums:
+Enum differences for new updates:
 ```java
 /**
  * Writes the material and sound differences to files in the server's root folder for updating purposes.
