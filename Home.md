@@ -6,14 +6,16 @@ I'm just leaving some other methods that are used for testing and generating pur
 Testing some important materials that can cause issues:
 ```java
 public static void main(String[] args) {
-    XMaterial[] subjects = {XMaterial.MELON, XMaterial.MELON_SLICE, XMaterial.CARROT, XMaterial.CARROTS,
-            XMaterial.MAP, XMaterial.FILLED_MAP, XMaterial.BLACK_GLAZED_TERRACOTTA, XMaterial.COD_BUCKET, XMaterial.WHITE_DYE};
+    XMaterial[] subjects = {
+            XMaterial.MELON, XMaterial.MELON_SLICE, XMaterial.CARROT, XMaterial.CARROTS,
+            XMaterial.MAP, XMaterial.FILLED_MAP, XMaterial.BLACK_GLAZED_TERRACOTTA, XMaterial.COD_BUCKET, XMaterial.WHITE_DYE
+    };
 
     for (XMaterial subject : subjects) {
-        Material parsed = subject.parseMaterial().orElse(null);
-        Material suggestion = subject.parseMaterial(true).orElse(null);
+        Material parsed = subject.parseMaterial();
+        Material suggestion = subject.parseMaterial();
 
-        print("Matched(" + subject.name() + ") -> " + XMaterial.matchXMaterial(subject.name()) +
+        System.out.println("Matched(" + subject.name() + ") -> " + XMaterial.matchXMaterial(subject.name()) +
                 ", parsed: " + parsed + ", suggestion: " + suggestion);
     }
 }
@@ -72,8 +74,8 @@ public static void versionDifference() {
     Path materials = serverFolder.resolve("XMaterial.txt");
     Path sounds = serverFolder.resolve("XSound.txt");
 
-    writeDifference(materials, Material.class, XMaterial.class);
-    writeDifference(sounds, Sound.class, XSound.class);
+    writeDifference(materials, Material.class, XMaterial.class, mat -> mat.startsWith("LEGACY_"));
+    writeDifference(sounds, Sound.class, XSound.class, null);
 }
 
 /**
@@ -90,13 +92,17 @@ public static void versionDifference() {
  * @param path   the file path to write the difference to.
  * @param system the original enum.
  * @param custom the custom enum that is most likely a version behind the original enum.
+ * @param ignore Used soley for legacy materials.
  */
-public static <S extends Enum<S>, E extends Enum<E>> void writeDifference(Path path, Class<S> system, Class<E> custom) {
+public static <S extends Enum<S>, E extends Enum<E>>
+void writeDifference(Path path, Class<S> system, Class<E> custom, Predicate<String> ignore) {
     try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)) {
-        writer.write("Added:");
+        writer.write("------------------ Added ------------------");
         writer.newLine();
 
         for (Enum<S> systemConst : system.getEnumConstants()) {
+            if (ignore != null && ignore.test(systemConst.name())) continue;
+
             boolean exists = true;
             for (Enum<E> customConst : custom.getEnumConstants()) {
                 if (systemConst.name().equals(customConst.name())) {
@@ -111,7 +117,7 @@ public static <S extends Enum<S>, E extends Enum<E>> void writeDifference(Path p
         }
 
         writer.newLine();
-        writer.write("----------------- Removed -----------------");
+        writer.write("------------------ Removed ------------------");
         writer.newLine();
 
         for (Enum<E> customConst : custom.getEnumConstants()) {
