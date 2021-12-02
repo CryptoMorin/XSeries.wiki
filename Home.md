@@ -71,11 +71,13 @@ Enum differences for new updates:
  */
 public static void versionDifference() {
     Path serverFolder = Bukkit.getWorldContainer().toPath();
-    Path materials = serverFolder.resolve("XMaterial.txt");
-    Path sounds = serverFolder.resolve("XSound.txt");
+    Path materials = serverFolder.resolve("XMaterial.txt"),
+            sounds = serverFolder.resolve("XSound.txt"),
+            biomes = serverFolder.resolve("XBiome.txt");
 
-    writeDifference(materials, Material.class, XMaterial.class, mat -> mat.startsWith("LEGACY_"));
-    writeDifference(sounds, Sound.class, XSound.class, null);
+    writeDifference(materials, org.bukkit.Material.class, XMaterial.class, mat -> mat.startsWith("LEGACY_"));
+    writeDifference(sounds, org.bukkit.Sound.class, XSound.class, null);
+    writeDifference(biomes, org.bukkit.block.Biome.class, XBiome.class, null);
 }
 
 /**
@@ -95,9 +97,9 @@ public static void versionDifference() {
  * @param ignore Used soley for legacy materials.
  */
 public static <S extends Enum<S>, E extends Enum<E>>
-void writeDifference(Path path, Class<S> system, Class<E> custom, Predicate<String> ignore) {
-    try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)) {
-        writer.write("------------------ Added ------------------");
+void writeDifference(Path path, Class<S> system, Class<E> custom, java.util.function.Predicate<String> ignore) {
+    try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.WRITE)) {
+        writer.write("------------------- Added -------------------");
         writer.newLine();
 
         for (Enum<S> systemConst : system.getEnumConstants()) {
