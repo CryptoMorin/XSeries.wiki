@@ -10,6 +10,12 @@ Text: This means it's a normal text. You can put whatever you want, but some of 
 Boolean: Either 'true' or 'false'
 Number: A positive integer. 0, 1, 2 etc (but not for example 1.455 or 56.434, 3.5)
 Decimal: A positive decimal. 0, 1, 2, 1.455, 4.345, 4.5, 777.55 etc
+
+# More complex types:
+Item: https://github.com/CryptoMorin/XSeries/wiki/XItemStack
+Potion: https://github.com/CryptoMorin/XSeries/wiki/XPotion
+Entity: https://github.com/CryptoMorin/XSeries/wiki/XEntity
+List: A list of text
 ```
 
 `Number` and `Decimal` might be followed by `; Min - Max` for the minimum and maximum values (inclusive) that you can use for this option. E.g.
@@ -39,6 +45,7 @@ Similarly something like
 case option: Something
   when { someOtherOption: Sth } then           # Options
   when { someOtherOption: SomethingElse } then # Options2
+end case
 ```
 
 Means that `option` should have values specified in the `# Options` part if `someOtherOption` is `Sth`
@@ -99,12 +106,21 @@ invulnerable: Boolean # The entity will not receive any damage at all.
 ticks-lived: Number # Age of this entity since it spawned.
 portal-cooldown: Number # Gets the period of time (in ticks) before this entity can use a portal.
 
-effects: List<Potion>
+# e.g. 
+# effects:
+#  - "SLOW, 10, 2"
+#  - "NAUSEA, 10, 2"
+effects: List # of Potion
 
 case color: Text
-  when { type: Llama } then # https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/Llama.Color.html
+  when { type: LLAMA } then # https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/Llama.Color.html#enum-constant-summary
+  when { type: WOLF  } then # https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html#enum-constant-summary
+end case
 
-when { type: BOAT } then tree-species: Text # https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/TreeSpecies.html
+when { type: BOAT       } then tree-species: Text # https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/TreeSpecies.html
+when { type: AXOLOTL    } then playing-dead: Boolean
+when { type: GOAT       } then screaming: Boolean
+when { type: GLOW_SQUID } then dark-ticks-remaining: Number # Number of dark ticks remaining for this squid. Bravo Six will go dark for 100 ticks (5 seconds) if damaged.
 
 equipment:
   main-hand:  EQUIPMENT_ITEM
@@ -114,8 +130,8 @@ equipment:
   leggings:   EQUIPMENT_ITEM
   boots:      EQUIPMENT_ITEM
 
-  def EQUIPMENT_ITEM:
+  def EQUIPMENT_ITEM
     drop-chance: Number
-    item: ITEM
+    item: Item
   end
 ```
