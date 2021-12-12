@@ -131,7 +131,7 @@ equipment:
   boots:      EQUIPMENT_ITEM
 
   def EQUIPMENT_ITEM
-    drop-chance: Number
+    drop-chance: Decimal ; 0.0 - 1.0 # So for example 50% would be 0.5
     item: Item
   end
 ```
