@@ -2,7 +2,9 @@ This document will use a similar syntax to YAML as a specification of how XEntit
 
 # How to read this document? 
 Imagine this as your `config.yml` and these are all the option names you can choose.\
-Now to see what values you can put for each of these options, you see a few words:
+Right in front of the options there are some words like `Text` and `Number` these are the types.
+
+## Types
 ```yml
 Text: This means it's a normal text. You can put whatever you want, but some of them have a link right after them and you can only choose one of those words from the link.
 Boolean: Either 'true' or 'false'
@@ -10,9 +12,16 @@ Number: A positive integer. 0, 1, 2 etc (but not for example 1.455 or 56.434, 3.
 Decimal: A positive decimal. 0, 1, 2, 1.455, 4.345, 4.5, 777.55 etc
 ```
 
-Now you might come across something like this
+`Number` and `Decimal` might be followed by `; Min - Max` for the minimum and maximum values (inclusive) that you can use for this option. E.g.
 ```ruby
-case # ignore this like
+option: Number ; 0 - 10
+```
+It means you can only choose a number between `0` and `10` (including 0 and 10)
+
+
+## Conditional Options
+```ruby
+case # ignore this line
 when { type: Something } then option: ...
 ```
 
@@ -35,6 +44,34 @@ case option: Something
 Means that `option` should have values specified in the `# Options` part if `someOtherOption` is `Sth`
 and it should have values specified in the `# Options2` part if `someOtherOption` is `SomethingElse`
 
+## Type Definitions
+
+Sometimes to avoid repeating the same thing over and over again you'll see that instead of the normal types like `Text` and `Number` there's a word in ALL CAPS written instead. These are called `type definitions`. So if you see something like
+```ruby
+some-option: SOMETHING
+other-option: SOMETHING
+...
+
+# It means look for something like:
+
+def SOMETHING
+  option1: Value
+  option2: Value
+end
+```
+
+To understand this, all you have to do is to replace the options between `def` (definition) and `end` where you saw `SOMETHING`
+```ruby
+some-option:
+  option1: Value
+  option2: Value
+other-option:
+  option1: Value
+  option2: Value
+...
+```
+
+<br><br>
 ___
 
 ```ruby
