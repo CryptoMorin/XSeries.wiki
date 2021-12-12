@@ -2,7 +2,7 @@ This document will use a similar syntax to YAML as a specification of how XEntit
 
 # How to read this document? 
 Imagine this as your `config.yml` and these are all the option names you can choose.\
-Right in front of the options there are some words like `Text` and `Number` these are the types.
+Right in front of the options there are some words like `Text` and `Number` these are the types-the values that can be used for those options.
 
 ## Types
 ```yml
