@@ -9,6 +9,8 @@ Right in front of the options there are some words like `Text` and `Number` thes
 Text: This means it's a normal text. You can put whatever you want, but some of them have a link right after them and you can only choose one of those words from the link.
 Boolean: Either 'true' or 'false'
 Number: A positive integer. 0, 1, 2 etc (but not for example 1.455 or 56.434, 3.5)
+        Note that this option is mainly used for specifying "ticks" of something. 20 ticks in Minecraft is 1 second.
+        If you're interested about ticks, visit https://minecraft.fandom.com/wiki/Tick
 Decimal: A positive decimal. 0, 1, 2, 1.455, 4.345, 4.5, 777.55 etc
 
 # More complex types:
@@ -55,27 +57,26 @@ and it should have values specified in the `# Options2` part if `someOtherOption
 
 Sometimes to avoid repeating the same thing over and over again you'll see that instead of the normal types like `Text` and `Number` there's a word in ALL CAPS written instead. These are called `type definitions`. So if you see something like
 ```ruby
-some-option: SOMETHING
-other-option: SOMETHING
+start-loot: LOOT
+end-loot:   LOOT
 ...
 
 # It means look for something like:
 
-def SOMETHING
-  option1: Value
-  option2: Value
+def LOOT
+  chance: Number
+  rarity: Text
 end
 ```
 
 To understand this, all you have to do is to replace the options between `def` (definition) and `end` where you saw `SOMETHING`
 ```ruby
-some-option:
-  option1: Value
-  option2: Value
-other-option:
-  option1: Value
-  option2: Value
-...
+start-loot:
+  chance: Number
+  rarity: Text
+end-loot:
+  chance: Number
+  rarity: Text
 ```
 
 <br><br>
