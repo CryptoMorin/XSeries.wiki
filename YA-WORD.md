@@ -24,6 +24,11 @@ option: Number ; 0 - 10
 ```
 It means you can only choose a number between `0` and `10` (including 0 and 10)
 
+Sometimes a single option can have different values:
+```ruby
+amount: Number or Text or Boolean
+```
+This is straightforward English and shouldn't need any explaining.
 
 ## Conditional Options
 ```ruby
@@ -51,23 +56,17 @@ end
 Means that `option` should have values specified in the `# Options` part if `someOtherOption` is `Sth`
 and it should have values specified in the `# Options2` part if `someOtherOption` is `SomethingElse`
 
-## Type Definitions
+## Classifications
 
-Sometimes to avoid repeating the same thing over and over again you'll see Capitalized words like `Item` and `Potion`  These are called `type definitions`. So if you see something like
+Sometimes to avoid repeating the same thing over and over again you'll see Capitalized words like `Item` and `Potion`  These are called `type classifications`. So if you see something like
 ```ruby
-start-loot: Loot
-end-loot:   Loot
-...
-
-# It means look for something like:
-
-def Loot
+class Loot
   chance: Number
   rarity: Text
 end
 ```
 
-To understand this, all you have to do is to replace the options between `def` (definition) and `end` where you saw `Loot`
+To understand this, all you have to do is to replace the options between `class` (definition) and `end` where you saw `Loot`
 ```ruby
 start-loot:
   chance: Number
@@ -80,8 +79,15 @@ end-loot:
 E.g.
 ```ruby
 # More complex types:
-def Item:   "https://github.com/CryptoMorin/XSeries/wiki/XItemStack"
-def Potion: "https://github.com/CryptoMorin/XSeries/wiki/XPotion"
-def Entity: "https://github.com/CryptoMorin/XSeries/wiki/XEntity"
-def List:   "A list of text"
+class Item:   "https://github.com/CryptoMorin/XSeries/wiki/XItemStack"
+class Potion: "https://github.com/CryptoMorin/XSeries/wiki/XPotion"
+class Entity: "https://github.com/CryptoMorin/XSeries/wiki/XEntity"
+```
+
+## Aliases
+Sometimes type classifications are just simple types like `Text`, but they only accept certain formats of a text, for this reasons, `type aliases` are written like this:
+```ruby
+alias Math: for Text "A math expression."
+alias Ticks: for Number "Amount of ticks. Note: Every second has 20 ticks."
+alias Health: for Decimal "The health of the mob. Should be between 0 and 1024"
 ```
