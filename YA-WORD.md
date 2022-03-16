@@ -9,18 +9,13 @@ Right in front of the options there are some words like `Text` and `Number` thes
 
 ## Types
 ```yml
-Text: This means it's a normal text. You can put whatever you want, but some of them have a link right after them and you can only choose one of those words from the link.
+Text: This means it's a normal text. You can put whatever you want,
+      but some of them have a link right after them and you can only choose one of those words from the link.
 Boolean: Either 'true' or 'false'
 Number: A positive integer. 0, 1, 2 etc (but not for example 1.455 or 56.434, 3.5)
         Note that this option is mainly used for specifying "ticks" of something. 20 ticks in Minecraft is 1 second.
         If you're interested about ticks, visit https://minecraft.fandom.com/wiki/Tick
 Decimal: A positive decimal. 0, 1, 2, 1.455, 4.345, 4.5, 777.55 etc
-
-# More complex types:
-Item: https://github.com/CryptoMorin/XSeries/wiki/XItemStack
-Potion: https://github.com/CryptoMorin/XSeries/wiki/XPotion
-Entity: https://github.com/CryptoMorin/XSeries/wiki/XEntity
-List: A list of text
 ```
 
 `Number` and `Decimal` might be followed by `; Min - Max` for the minimum and maximum values (inclusive) that you can use for this option. E.g.
@@ -58,15 +53,15 @@ and it should have values specified in the `# Options2` part if `someOtherOption
 
 ## Type Definitions
 
-Sometimes to avoid repeating the same thing over and over again you'll see that instead of the normal types like `Text` and `Number` there's a word in ALL CAPS written instead. These are called `type definitions`. So if you see something like
+Sometimes to avoid repeating the same thing over and over again you'll see Capitalized words like `Item` and `Potion`  These are called `type definitions`. So if you see something like
 ```ruby
-start-loot: LOOT
-end-loot:   LOOT
+start-loot: Loot
+end-loot:   Loot
 ...
 
 # It means look for something like:
 
-def LOOT
+def Loot
   chance: Number
   rarity: Text
 end
@@ -80,4 +75,13 @@ start-loot:
 end-loot:
   chance: Number
   rarity: Text
+```
+
+E.g.
+```ruby
+# More complex types:
+def Item:   "https://github.com/CryptoMorin/XSeries/wiki/XItemStack"
+def Potion: "https://github.com/CryptoMorin/XSeries/wiki/XPotion"
+def Entity: "https://github.com/CryptoMorin/XSeries/wiki/XEntity"
+def List:   "A list of text"
 ```
