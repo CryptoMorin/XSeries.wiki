@@ -45,7 +45,7 @@ Similarly something like
 case option: Something
   when { someOtherOption: Sth } then           # Options
   when { someOtherOption: SomethingElse } then # Options2
-end case
+end
 ```
 
 Means that `option` should have values specified in the `# Options` part if `someOtherOption` is `Sth`
