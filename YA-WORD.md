@@ -3,7 +3,7 @@
 Documentations written in **YAWORD** format use a mix of [YAML](https://yaml.org/) and [Ruby](https://ruby-doc.org/) syntax.\
 This combination is useful on GitHub which allows authors to express their intent and available values for YAML config options in a compact and colorized way on GitHub with the least amount of syntax overhead.
 
-# How to read this document? 
+### How to read this document? 
 Imagine this as your `config.yml` and these are all the option names you can choose.\
 Right in front of the options there are some words like `Text` and `Number` these are the types-the values that can be used for those options.
 
@@ -23,9 +23,9 @@ Entity: https://github.com/CryptoMorin/XSeries/wiki/XEntity
 List: A list of text
 ```
 
-`Number` and `Decimal` might be followed by `; Min - Max` for the minimum and maximum values (inclusive) that you can use for this option. E.g.
+`Number` and `Decimal` might be followed by `; Min .. Max` for the minimum and maximum values (inclusive) that you can use for this option. E.g.
 ```ruby
-option: Number ; 0 - 10
+option: Number ; 0..10
 ```
 It means you can only choose a number between `0` and `10` (including 0 and 10)
 
