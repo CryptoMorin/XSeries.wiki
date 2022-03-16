@@ -67,7 +67,7 @@ def Loot
 end
 ```
 
-To understand this, all you have to do is to replace the options between `def` (definition) and `end` where you saw `SOMETHING`
+To understand this, all you have to do is to replace the options between `def` (definition) and `end` where you saw `Loot`
 ```ruby
 start-loot:
   chance: Number
