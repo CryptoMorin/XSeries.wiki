@@ -57,7 +57,7 @@ end
 alias Slot: for Text    HEAD or CHEST or LEGS or FEET or HAND or OFF_HAND
 
 case
-when { material: any BANNER } then patterns: [Pattern] () as the key and [Dye Color](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html) as the value.
+when { material: any BANNER } then patterns: [Pattern] # As the key and https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html as the value.
 
 when { material: any LEATHER_ARMOR } then color: Color
 
