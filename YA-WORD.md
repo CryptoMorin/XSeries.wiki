@@ -89,5 +89,5 @@ Sometimes type classifications are just simple types like `Text`, but they only 
 ```ruby
 alias Math: for Text "A math expression."
 alias Ticks: for Number "Amount of ticks. Note: Every second has 20 ticks."
-alias Health: for Decimal "The health of the mob. Should be between 0 and 1024"
+alias Health: for Decimal "The health of the mob." ; 0 - 1024
 ```
