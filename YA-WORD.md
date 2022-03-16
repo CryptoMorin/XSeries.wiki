@@ -23,9 +23,9 @@ Entity: https://github.com/CryptoMorin/XSeries/wiki/XEntity
 List: A list of text
 ```
 
-`Number` and `Decimal` might be followed by `; Min .. Max` for the minimum and maximum values (inclusive) that you can use for this option. E.g.
+`Number` and `Decimal` might be followed by `; Min - Max` for the minimum and maximum values (inclusive) that you can use for this option. E.g.
 ```ruby
-option: Number ; 0..10
+option: Number ; 0 - 10
 ```
 It means you can only choose a number between `0` and `10` (including 0 and 10)
 
