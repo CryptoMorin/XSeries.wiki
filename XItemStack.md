@@ -26,6 +26,8 @@ enchants:
   ARROW_FIRE: 2
   DURABILITY: 3
 
+# Stored enchantment in the book are different than the enchantments applied to the item itself.
+when { material: ENCHANTED_BOOK } then stored-enchants: [Enchant]
 
 flags: Flag or [Flag] # Item flags in Minecraft are badly named, so it might not do the exact thing you're looking for.
                       # In this case, you might want to try other flags. 
@@ -43,6 +45,9 @@ alias end
 # E.g.
 flags: [HIDE_ATTRIBUTES, HIDE_POTION_EFFECTS]
 
+# Purely for a glowing visual glowing effect. This adds unbreaking I enchantment
+# and hides the enchantment with HIDE_ENCHANTS flag automatically.
+glow: Bool
 
 attributes: [Attribute] # Item attributes are the numbers shown in the bottom of the item's description under the item's lore. You can hide these with item flags but you can also change them with attributes.\
 
@@ -57,15 +62,39 @@ end
 alias Slot: for Text    HEAD or CHEST or LEGS or FEET or HAND or OFF_HAND
 
 case
-when { material: any BANNER } then patterns: [Pattern] # As the key and https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html as the value.
+when { material: any BANNER } then patterns: [Pattern] # As the key and DyeColor as the value.
 
-when { material: any LEATHER_ARMOR } then color: Color
+when { material: any LEATHER_ARMOR or any POTION } then color: Color
 
+when { material: AXOLOTL_BUCKET } then color: LUCY or WILD or GOLD or CYAN or BLUE
+when { material: TROPICAL_FISH_BUCKET } then color: DyeColor and pattern-color: DyeColor and pattern: TropicalFishPattern
+
+when { material: any SHULKER_BOX } then contents: [Item]
 when { material: SPAWNER } then spawner: Text # https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html
 
 when { material: CROSSBOW } then projectiles: [Item] # A list of items for charged projectiles of a crossbow.
 when { material: SUSPICIOUS_STEW } then effects: [Potion]
-when { material: TROPICAL_FISH } then color and pattern-color # [Dye Color](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/DyeColor.html) used for tropical fish and [pattern](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/TropicalFish.Pattern.html) used for the pattern.
+when { material: WRITTEN_BOOK } then 
+  author: Text
+  title: Text
+  pages: [Text]
+  generation: ORIGINAL or COPY_OF_ORIGINAL or COPY_OF_COPY or TATTERED
+}
+
+when { material: FILLED_MAP } then
+  scaling: Bool
+  location: Location
+  color: Color
+}
+
+# Only used for old versions.
+when { material: SPAWN_EGG } then creature: EntityType
+
+when { material: COMPASS and version > 15 } then
+  tracked: Bool # Whether this compass is tracking a lodestone.
+  lodestone: Location # The location of lodestone being tracked.
+}
+
 when { material: FIREWORK } then
   power: Decimal # The power of a firework.
   firework:
@@ -76,7 +105,20 @@ when { material: FIREWORK } then
     type: Text # The firework https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/FireworkEffect.Type.html
 end
 
+class Location
+  world: Text
+  x: Decimal
+  y: Decimal
+  z: Decimal
+end
+
 alias Color: for Text "red, green, blue" or "hex color"
+
+alias DyeColor: for Text WHITE or ORANGE or MAGENTA or LIGHT_BLUE or YELLOW or LIME or PINK or GRAY or
+                         LIGHT_GRAY or CYAN or PURPLE or BLUE or BROWN or GREEN or RED or BLACK
+
+alias TropicalFishPattern: for Text KOB or SUNSTREAK or SNOOPER or DASHER or BRINELY or SPOTTY or 
+                                   FLOPPER or STRIPEY or GLITTER or BLOCKFISH or BETTY or CLAYFISH
 ```
 
 Out of all these values, only the `material` option is required.
