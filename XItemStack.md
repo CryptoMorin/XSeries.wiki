@@ -14,7 +14,7 @@ skull: Text
 "Note that you need to set the material to "PLAYER_HEAD" for this to work."
 
 unbreakable: Boolean # Whether this item should have an unbreakable attribute.
-model-data: Number # The 1.14 custom data models feature.
+custom-model-data: Number # The 1.14 custom data models feature.
 
 enchants: [Enchant]
 class Enchant
