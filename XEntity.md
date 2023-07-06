@@ -1,4 +1,4 @@
-[How to read this documentation?](https://github.com/CryptoMorin/XSeries/wiki/YA-WORD)
+# [How to read this documentation?](https://github.com/CryptoMorin/XSeries/wiki/YA-WORD)
 
 ```ruby
 case while # ignore this line
