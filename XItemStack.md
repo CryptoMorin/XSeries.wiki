@@ -1,3 +1,5 @@
+# [How to read this documentation?](https://github.com/CryptoMorin/XSeries/wiki/YA-WORD)
+
 ```rb
 name: Text # The name of the item.
 lore: Text or [Text] # The lore of the item. You can use this differently. A single text for a single line of lore or
@@ -9,7 +11,7 @@ damage: Decimal # The item's damage (durability).
 skull: Text
 "Text The item's skull texture This can be a player's name, UUID, a "textures.minecraft.com" link or a Base64."  \
 "The recommended value is always Base64 as it doesn't require encoding and connections."                         \
-"A good website to get skull textures from that also supports Base64 is "minecraft-heads.com/custom-heads"       \
+"A good website to get skull textures from that also supports Base64 is "minecraft-heads.com/custom-heads""       \
 "The value preference for this option from best to worst is as follows: #{Base64 then URL then UUID then Name}"  \
 "Note that you need to set the material to "PLAYER_HEAD" for this to work."
 
