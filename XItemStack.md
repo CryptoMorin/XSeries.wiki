@@ -4,7 +4,7 @@
 name: Text # The name of the item.
 lore: Text or [Text] # The lore of the item. You can use this differently. A single text for a single line of lore or
                      # a list of text (optionally also separated by newline \n characters) for multiple lines.
-material: Text # https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
+material: Text # https://cryptomorin.github.io/Javadocs-Simplifier/api/v1?url=https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
 amount: Number # The item amount.
 damage: Decimal # The item's damage (durability).
 
@@ -16,7 +16,15 @@ skull: Text
 "Note that you need to set the material to "PLAYER_HEAD" for this to work."
 
 unbreakable: Boolean # Whether this item should have an unbreakable attribute.
-custom-model-data: Number # The 1.14 custom data models feature.
+custom-model-data: Text or Number or Color or Boolean or CustomModelDataComponent # The 1.14 custom data models feature.
+item-model: Text # The final evaluated name for custom model data, this is prioritized over custom model data settings.
+
+class CustomModelDataComponent
+  strings: [Text]
+  floats: [Number]
+  colors: [Color]
+  flags: [Boolean]
+end
 
 enchants: [Enchant]
 class Enchant
@@ -33,16 +41,7 @@ when { material: ENCHANTED_BOOK } then stored-enchants: [Enchant]
 
 flags: Flag or [Flag] # Item flags in Minecraft are badly named, so it might not do the exact thing you're looking for.
                       # In this case, you might want to try other flags. 
-alias Flag: for Text
-  ALL              # Includes all these flags.
-  HIDE_ATTRIBUTES  # Setting to show/hide attributes. (Read further for attributes)
-  HIDE_DESTROYS    # Setting to show/hide what the item can break/destroy.
-  HIDE_DYE         # Setting to show/hide dyes from colored leather armor.
-  HIDE_ENCHANTS    # Setting to show/hide enchants.
-  HIDE_PLACED_ON   # Setting to show/hide where this item can be build/placed on.
-  HIDE_UNBREAKABLE # Setting to show/hide the unbreakable state. (This is not the same as unbreaking enchant)
-  HIDE_POTION_EFFECTS # Setting to show/hide potion effects, book and firework information, map tooltips, and enchantments of enchanted books.
-alias end
+alias Flag: for Text # https://cryptomorin.github.io/Javadocs-Simplifier/api/v1?url=https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/inventory/ItemFlag.html
 
 # E.g.
 flags: [HIDE_ATTRIBUTES, HIDE_POTION_EFFECTS]
