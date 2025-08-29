@@ -1,4 +1,8 @@
-# [How to read this documentation?](https://github.com/CryptoMorin/XSeries/wiki/YA-WORD)
+This page describes all the possible values you can use to construct an item in your configs. An item's config is always in an entire config section.\
+Out of all these values, only the `material` option is required.
+
+> [!TIP]
+> # [How to read this documentation?](https://github.com/CryptoMorin/XSeries/wiki/YA-WORD)
 
 ```rb
 name: Text # The name of the item.
@@ -122,4 +126,16 @@ alias TropicalFishPattern: for Text KOB or SUNSTREAK or SNOOPER or DASHER or BRI
                                    FLOPPER or STRIPEY or GLITTER or BLOCKFISH or BETTY or CLAYFISH
 ```
 
-Out of all these values, only the `material` option is required.
+# Examples
+
+```yml
+name: "&2Cool Sword"
+lore: |
+  You can tell that this sword is
+  cool because the name tells you
+  that it is!
+material: DIAMOND_SWORD
+enchants:
+  UNBREAKING: 3
+  SHARPNESS: 5
+```
